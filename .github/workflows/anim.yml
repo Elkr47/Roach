@@ -194,6 +194,8 @@ jobs:
                   "Lülülü!",
                   "Doktor yok mu doktor?",
                   "Divalar yemek yapmaz!"
+                  "hop hop cevdet"
+                  "kurban olduğum şuraları bi aydınlat hele"
               )
 
               override fun onBind(intent: Intent?): IBinder? = null

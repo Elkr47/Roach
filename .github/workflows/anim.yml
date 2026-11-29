@@ -85,7 +85,7 @@ jobs:
               <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
               <application
-                  android:icon="@drawable/talk00"
+                  android:icon="@drawable/roach"
                   android:label="Hamamböceği"
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar">
 

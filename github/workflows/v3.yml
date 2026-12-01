@@ -107,7 +107,7 @@ jobs:
               </application>
           </manifest>
           EOF
-          cat > app/src/main/java/com/example/roach/MainActivity.kt <<'EOF'
+                    cat > app/src/main/java/com/example/roach/MainActivity.kt <<'EOF'
           package com.example.roach
 
           import android.Manifest
@@ -209,8 +209,8 @@ jobs:
                   Line(R.raw.line3, "Kurban olduğum, şuraları bi aydınlat hele!")
               )
               private val ouch = listOf("Ah!", "Yapma!", "Anam!", "Ay!", "Bırak beni!", "Bu ne şimdi!")
-
-              // Silahlar: emoji, isim, hasar, ses
+              private val ouchSounds = listOf(R.raw.ouch1, R.raw.ouch2, R.raw.ouch3, R.raw.ouch4, R.raw.ouch5)
+                            // Silahlar: emoji, isim, hasar, ses
               private val weapons = listOf(
                   Weapon("👊", "Yumruk", 2) { playPcm(synth(130.0, 50.0, 150, 0.1, 0.9)) },
                   Weapon("🥿", "Terlik", 3) { playPcm(synth(320.0, 150.0, 90, 0.7, 0.8)) },
@@ -380,10 +380,10 @@ jobs:
                   setAnim(talkDrawable)
                   roach.scaleX = 1f
                   showBubbleText(ouch.random(), 900)
+                  MediaPlayer.create(this, ouchSounds.random())?.apply { setOnCompletionListener { release() }; start() }
                   handler.postDelayed(walkTask, 1000)
               }
-
-              // %100 hasar: son cumle (sesiyle) -> ucak -> bomba -> bembeyaz ekran -> sifirlama
+                            // %100 hasar: son cumle (sesiyle) -> ucak -> bomba -> bembeyaz ekran -> sifirlama
               private fun finale() {
                   bombing = true
                   walker?.cancel()
@@ -593,8 +593,7 @@ jobs:
                   barFill.setBackgroundColor(Color.HSVToColor(floatArrayOf((120f - hp * 1.2f).coerceAtLeast(0f), 0.75f, 0.85f)))
                   roach.setColorFilter(Color.argb((hp * 1.1f).toInt().coerceAtMost(110), 255, 0, 0), PorterDuff.Mode.SRC_ATOP)
               }
-
-              // Vurus efektleri icin yazi/emoji goster ve animasyonla kaybet
+                            // Vurus efektleri icin yazi/emoji goster ve animasyonla kaybet
               private fun popText(
                   txt: String, cx: Float, cy: Float, sp: Float, dx: Float, dy: Float,
                   rot0: Float, rot1: Float, s0: Float, s1: Float, ms: Long, color: Int
@@ -729,7 +728,7 @@ jobs:
               }
           }
           EOF
-          cat > app/src/main/res/layout/overlay_roach.xml <<'EOF'
+                    cat > app/src/main/res/layout/overlay_roach.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="200dp"
@@ -969,7 +968,7 @@ jobs:
           p863qp6G0+8SG0jUm9vJ2IhMISY3rNDt+WoS93z2ndbp6TGJPDn9Fvwdl3NZCuR8VF/8Pzxwxtto
           B/ZGAAAAAElFTkSuQmCC
           EOF
-          cat > make_clips.py <<'EOF'
+                    cat > make_clips.py <<'EOF'
           import sys, glob, os, subprocess, shutil
           import numpy as np
           from PIL import Image
@@ -1074,6 +1073,11 @@ jobs:
           ffmpeg -v error -y -i "$SES" -ss 0 -t 1.12 -c:a libmp3lame -q:a 4 app/src/main/res/raw/line1.mp3
           ffmpeg -v error -y -i "$SES" -ss 1.56 -t 2.60 -c:a libmp3lame -q:a 4 app/src/main/res/raw/line2.mp3
           ffmpeg -v error -y -i "$SES" -ss 4.56 -c:a libmp3lame -q:a 4 app/src/main/res/raw/line3.mp3
+          ffmpeg -v error -y -i ../Ses.mp3 -ss 0.00 -t 0.75 -c:a libmp3lame -q:a 4 app/src/main/res/raw/ouch1.mp3
+          ffmpeg -v error -y -i ../Ses.mp3 -ss 0.80 -t 0.75 -c:a libmp3lame -q:a 4 app/src/main/res/raw/ouch2.mp3
+          ffmpeg -v error -y -i ../Ses.mp3 -ss 2.10 -t 0.80 -c:a libmp3lame -q:a 4 app/src/main/res/raw/ouch3.mp3
+          ffmpeg -v error -y -i ../Ses.mp3 -ss 3.10 -t 0.60 -c:a libmp3lame -q:a 4 app/src/main/res/raw/ouch4.mp3
+          ffmpeg -v error -y -i ../Ses.mp3 -ss 3.90 -t 0.95 -c:a libmp3lame -q:a 4 app/src/main/res/raw/ouch5.mp3
           ls -la app/src/main/res/raw
       - name: APK derle
         run: cd src && gradle assembleDebug
@@ -1081,3 +1085,4 @@ jobs:
         with:
           name: roach-v3-apk
           path: src/app/build/outputs/apk/debug/*.apk
+          

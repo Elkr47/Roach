@@ -212,7 +212,6 @@ jobs:
               private val ouch = listOf(
                   Line(R.raw.ouch1, "Ah!"),
                   Line(R.raw.ouch2, "Yapma!"),
-                  Line(R.raw.ouch3, "Anam!"),
                   Line(R.raw.ouch4, "Ay!"),
                   Line(R.raw.ouch5, "Bırak beni!")
               )
